@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSpark Academy | AI Tutor Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="brand-name">⚡ EduSpark</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="chat.html" class="active">Free AI Chat</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container" style="max-width: 850px; margin: 2rem auto;">
+        <h1 style="font-size: 2rem; text-align: center; margin-bottom: 1rem;">Instant AI Study Partner</h1>
+        <p style="text-align: center; margin-bottom: 2rem;">Ask questions about Math, Physics, History, or Coding concepts below.</p>
+
+        <div class="chat-window">
+            <div class="chat-banner">
+                <strong>🤖 EduSpark Tutor Bot</strong> • Online
+            </div>
+            
+            <!-- Message Display Area -->
+            <div class="chat-stream" id="chat-box">
+                <div class="msg ai">
+                    Hello! I'm your digital study assistant. What topic are we reviewing or working on today?
+                </div>
+            </div>
+
+            <!-- Inputs Tray Area -->
+            <div class="chat-footer">
+                <input type="text" id="user-input" class="chat-input" placeholder="Type a question (e.g., Explain photosynthesis)...">
+                <button id="send-trigger" class="send-btn">Ask</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 EduSpark Academy. Empowering Minds Everywhere.</p>
+    </footer>
+
+    <!-- INTERACTIVE CHAT LOGIC -->
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        const sendTrigger = document.getElementById('send-trigger');
+
+        // Simple pool of automated smart educational answers
+        const smartResponses = [
+            "That's an excellent question! In simple terms, it works by breaking down large components into structured building blocks. Would you like a step-by-step example?",
+            "To understand that completely, it helps to review the core formulas involved. Let me know if you want me to write down the mathematical model!",
+            "Great topic! Historically speaking, this discovery shifted how scientists analyzed patterns across natural systems.",
+            "I can definitely help with that framework. A good best practice when writing this code is keeping your variables scoped cleanly to prevent memory leakages."
+        ];
+
+        function handleMessageDispatch() {
+            const currentText = userInput.value.trim();
+            if(currentText === "") return;
+
+            // 1. Render user message bubble
+            const userBubble = document.createElement('div');
+            userBubble.className = "msg user";
+            userBubble.innerText = currentText;
+            chatBox.appendChild(userBubble);
+            
+            userInput.value = ""; // Clear out raw text field
+            scrollToBottom();
+
+            // 2. Simulate AI thinking processing delay
+            setTimeout(() => {
+                const aiBubble = document.createElement('div');
+                aiBubble.className = "msg ai";
+                
+                // Pick a random helpful insight from our pool
+                const randomChoice = smartResponses[Math.floor(Math.random() * smartResponses.length)];
+                aiBubble.innerText = randomChoice;
+                
+                chatBox.appendChild(aiBubble);
+                scrollToBottom();
+            }, 800);
+        }
+
+        function scrollToBottom() {
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Click Trigger
+        sendTrigger.addEventListener('click', handleMessageDispatch);
+
+        // Keyboard "Enter Key" Trigger
+        userInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleMessageDispatch();
+            }
+        });
+    </script>
+</body>
+</html>
